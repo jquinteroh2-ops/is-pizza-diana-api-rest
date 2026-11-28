@@ -1,0 +1,35 @@
+# Despliegue local con Docker: PostgreSQL + API Pizza Diana
+#   docker compose up --build      ->  http://localhost:8080/swagger-ui.html
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: pizzadiana-db
+    environment:
+      POSTGRES_DB: pizzadiana
+      POSTGRES_USER: pizzadiana
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-pizzadiana}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pizzadiana -d pizzadiana"]
+      interval: 3s
+      retries: 15
+
+  api:
+    build: .
+    container_name: pizzadiana-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/pizzadiana
+      DB_USER: pizzadiana
+      DB_PASSWORD: ${DB_PASSWORD:-pizzadiana}
+      DATOS_INICIALES: "true"
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
