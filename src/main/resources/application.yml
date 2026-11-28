@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: pizza-diana-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pizzadiana}
+    username: ${DB_USER:pizzadiana}
+    password: ${DB_PASSWORD:pizzadiana}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+  jackson:
+    time-zone: America/Bogota
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+app:
+  datos-iniciales: ${DATOS_INICIALES:true}
