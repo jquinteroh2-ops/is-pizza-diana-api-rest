@@ -22,6 +22,11 @@ Cada venta descuenta los insumos según la receta y cada anulación los devuelve
 | Pruebas funcionales | Postman — `postman/Pizza-Diana-API.postman_collection.json` (31 peticiones, 41 aserciones) |
 | Metodología | Scrum (3 sprints de una semana) |
 
+## Documentación del proyecto
+
+- Documento completo (problemática, requisitos, Scrum, casos de uso, ER, arquitectura, componentes, despliegue, pruebas, manual de usuario): [`docs/Documento-Trabajo-Colaborativo-IS-Pizza-Diana.pdf`](docs/Documento-Trabajo-Colaborativo-IS-Pizza-Diana.pdf)
+- Diagramas: [`docs/diagramas/`](docs/diagramas/)
+
 ## Ejecutar con Docker
 
 ```bash
